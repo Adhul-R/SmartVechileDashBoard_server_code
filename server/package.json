@@ -1,14 +1,16 @@
 {
   "name": "nodejs_server",
   "version": "1.0.0",
-  "description": "Receives fuel and battery readings from the Android app (relayed from the health unit over Bluetooth) and serves them back",
+  "description": "Smart Vehicle Monitoring server: receives fuel and battery readings from the Android app (relayed from the health unit over Bluetooth) and serves the latest one back",
   "main": "server.js",
+  "private": true,
   "scripts": {
     "start": "node server.js",
+    "dev": "node --watch server.js",
     "test": "node --test"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "keywords": [],
   "author": "",

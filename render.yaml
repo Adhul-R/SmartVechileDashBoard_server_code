@@ -1,0 +1,23 @@
+# Render Blueprint: New + -> Blueprint -> pick this repo, and Render sets
+# everything up from this file. (Or create a Web Service by hand with the
+# same values; see server/docs/SERVER.md.)
+services:
+  - type: web
+    name: smart-vehicle-server
+    runtime: node
+    rootDir: server      # the server's code is in the server/ folder
+    region: singapore
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: API_KEY
+        sync: false        # Render asks you for it; leave empty for none
+      - key: STALE_AFTER_SECONDS
+        value: "30"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "120"
